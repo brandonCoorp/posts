@@ -1,5 +1,35 @@
 # React + Vite
 
+Este proyecto usa Redux Toolkit para el estado de los posts.
+
+## Redux
+
+- `src/app/store.js`: store de la aplicacion.
+- `src/features/posts/postsApi.js`: llamadas HTTP a la API de posts.
+- `src/features/posts/postsSlice.js`: estado, thunks y selectores de posts.
+
+La URL base se configura con `VITE_API_URL` (por defecto `http://localhost:3000/api-posts`).
+
+```jsx
+import { useDispatch, useSelector } from 'react-redux';
+import {
+  createPost,
+  deletePost,
+  fetchPosts,
+  selectDeletingId,
+  selectIsCreating,
+  selectPosts,
+  selectPostsError,
+  selectPostsStatus,
+  setSearch,
+} from './features/posts/postsSlice';
+
+// dispatch(fetchPosts(search))
+// dispatch(createPost({ name, description }))
+// dispatch(deletePost(id))
+// dispatch(setSearch(search))
+```
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
